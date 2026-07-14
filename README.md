@@ -91,4 +91,4 @@ Astroの画像処理を通し、Heroだけをeager、その他をlazyで読み�
 
 `astro.config.mjs` と `wrangler.jsonc` はCloudflare向けに設定されています。公開前に `npm run build` を実行し、Cloudflare previewでHeader、アンカー、画像、404、モバイルメニューを確認してください。公開URLはリポジトリ内に固定していません。
 
-本番画像はCloudflare Image Transformations（`/cdn-cgi/image`）を使用します。デプロイ先で画像変換を利用できることをpreviewで確認してください。ローカル開発ではAstroのSharpサービスが同じresponsive image指定を処理します。
+画像はCloudflare Image Transformationsへ依存せず、ビルド成果物の`/_astro/`配下から直接配信します。デプロイ後は各画像が200で応答することをpreviewで確認してください。

@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import menuCoffee from '../assets/menu-coffee.jpg';
 import { MENU } from '../utils/menu';
 import SectionHeading from './SectionHeading.astro';
@@ -13,12 +12,13 @@ import SectionHeading from './SectionHeading.astro';
         title="一杯とひと皿を、気分に合わせて。"
         description="シングルオリジンのコーヒーを中心に、お茶、季節の飲みもの、毎朝仕込む軽食とお菓子をご用意しています。"
       />
-      <Image
-        src={menuCoffee}
+      <img
+        src={menuCoffee.src}
         alt="自然光の入る丸テーブルに置かれたコーヒーと焼き菓子"
-        widths={[640, 960, 1400]}
-        sizes="(min-width: 1024px) 48vw, 100vw"
+        width={menuCoffee.width}
+        height={menuCoffee.height}
         loading="lazy"
+        decoding="async"
         class="aspect-[3/2] w-full rounded-lg object-cover object-[center_62%] shadow-md"
       />
     </div>

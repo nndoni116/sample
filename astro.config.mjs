@@ -14,6 +14,9 @@ export default defineConfig({
   ...(isDev
     ? {}
     : {
-        adapter: cloudflare({ imageService: "cloudflare" }),
+        // Keep image delivery self-contained. The Cloudflare image service emits
+        // /cdn-cgi/image URLs, which require Image Transformations to be enabled
+        // separately and otherwise return 404 on Pages deployments.
+        adapter: cloudflare({ imageService: "passthrough" }),
       }),
 });

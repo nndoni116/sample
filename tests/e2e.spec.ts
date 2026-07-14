@@ -123,7 +123,7 @@ test.describe('アクセシビリティとレスポンシブ', () => {
       expect(await image.getAttribute('alt')).not.toBeNull();
       expect(Number(await image.getAttribute('width'))).toBeGreaterThan(0);
       expect(Number(await image.getAttribute('height'))).toBeGreaterThan(0);
-      expect(await image.getAttribute('src')).not.toMatch(/^https?:/);
+      expect(await image.getAttribute('src')).not.toMatch(/^https?:|\/cdn-cgi\/image|^\/_image/);
     }
   });
 

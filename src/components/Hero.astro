@@ -1,17 +1,17 @@
 ---
-import { Image } from 'astro:assets';
 import heroCoffee from '../assets/hero-coffee.jpg';
 import ActionLink from './ActionLink.astro';
 ---
 
 <section id="hero" class="relative isolate min-h-[clamp(40rem,86svh,54rem)] overflow-hidden bg-primary">
-  <Image
-    src={heroCoffee}
+  <img
+    src={heroCoffee.src}
     alt=""
-    widths={[640, 960, 1280, 1600, 1920]}
-    sizes="100vw"
+    width={heroCoffee.width}
+    height={heroCoffee.height}
     loading="eager"
     fetchpriority="high"
+    decoding="async"
     class="absolute inset-0 -z-20 h-full w-full object-cover object-[68%_center] saturate-[.82] md:object-center"
   />
   <div class="absolute inset-0 -z-10 bg-gradient-to-r from-primary via-primary/75 to-primary/10"></div>

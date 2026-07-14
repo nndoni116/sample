@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import cafeInterior from '../assets/cafe-interior.jpg';
 import SectionHeading from './SectionHeading.astro';
 
@@ -12,12 +11,13 @@ const points = [
 
 <section id="concept" class="bg-subtle px-gutter py-section">
   <div class="mx-auto grid max-w-content items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-    <Image
-      src={cafeInterior}
+    <img
+      src={cafeInterior.src}
       alt="自然光が差し込む店内に並ぶ木のテーブルと椅子"
-      widths={[640, 960, 1200]}
-      sizes="(min-width: 1024px) 52vw, 100vw"
+      width={cafeInterior.width}
+      height={cafeInterior.height}
       loading="lazy"
+      decoding="async"
       class="aspect-[4/3] w-full rounded-lg object-cover object-center shadow-md saturate-[.84]"
     />
 
